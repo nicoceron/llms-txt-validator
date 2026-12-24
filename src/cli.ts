@@ -29,7 +29,7 @@ const target = args.find((a, i) => !a.startsWith("-") && !["--max-links", "--tim
 
 if (flag("-h") || flag("--help") || !target) {
   console.log(HELP);
-  process.exit(target ? 0 : 2);
+  process.exit(flag("-h") || flag("--help") ? 0 : 2);
 }
 
 const icon: Record<Level, string> = { fail: "✗", warn: "!", info: "·", pass: "✓" };
